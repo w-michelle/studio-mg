@@ -1,7 +1,9 @@
 import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
-import {schemaTypes} from './schemaTypes'
+import {schema} from './schemaTypes'
+import {colorInput} from '@sanity/color-input'
+import {structure} from './structure'
 
 export default defineConfig({
   name: 'default',
@@ -10,9 +12,9 @@ export default defineConfig({
   projectId: '9ygzq1ch',
   dataset: 'production',
 
-  plugins: [structureTool(), visionTool()],
+  plugins: [structureTool({structure}), visionTool(), colorInput()],
 
   schema: {
-    types: schemaTypes,
+    types: schema.types,
   },
 })
